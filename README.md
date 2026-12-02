@@ -48,14 +48,14 @@ REMNANT investigates whether HTTP caching can violate authorization boundaries. 
 
 ---
 
-### FORACE — V2.0.0
+### FORACE — V3.0.0
 **Explainable file-integrity monitoring and evidence history for a controlled Linux-like lab**
 
 <a href="https://github.com/trilochan-prabakar/FORACE"><img src="https://img.shields.io/badge/VIEW_REPOSITORY-FORACE-0E7490?style=flat-square&logo=github&logoColor=white" alt="View FORACE repository" /></a>
-<a href="https://github.com/trilochan-prabakar/FORACE/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/RELEASE-V2.0.0-164E63?style=flat-square&logo=github&logoColor=white" alt="FORACE V2.0.0 release" /></a>
+<a href="https://github.com/trilochan-prabakar/FORACE/tree/main/docs/v3-investigations.md"><img src="https://img.shields.io/badge/RELEASE-V2.0.0-164E63?style=flat-square&logo=github&logoColor=white" alt="FORACE V2.0.0 release" /></a>
 <a href="https://github.com/trilochan-prabakar/FORACE/actions"><img src="https://img.shields.io/badge/CI-PASSING-0E7490?style=flat-square&logo=githubactions&logoColor=white" alt="FORACE GitHub Actions" /></a>
 
-FORACE monitors a synthetic Linux-like lab, detects file and selected metadata changes, explains supported security-relevant modifications through explicit rules, and records findings in a tamper-evident audit history. V2 strengthens scan reliability and evidence provenance by recording per-file observations, linking findings to scans, and verifying observation manifests against the audit chain.
+FORACE monitors a synthetic Linux-like lab, explains supported security-relevant file and metadata changes through explicit R01–R12 rules, and records findings in a tamper-evident audit history. V3 adds an evidence-centric investigation layer over the V2 observation ledger: cases group scans, findings and analyst notes; cross-scan comparisons and timelines preserve observation gaps; and verified JSON, HTML and CSV exports include a manifest and detached SHA-256 digest.
 
 <div align="center"><img src="https://raw.githubusercontent.com/trilochan-prabakar/trilochan-prabakar/main/assets/forace-architecture.svg" width="100%" alt="FORACE architecture showing the synthetic lab, scanner, detection engine, SQLite findings, authenticated baseline and audit chain" /></div>
 
@@ -65,12 +65,14 @@ FORACE monitors a synthetic Linux-like lab, detects file and selected metadata c
 - Watchdog filesystem events backed by periodic full reconciliation.
 - SQLite findings linked to originating scans through `scan_id`, with atomic scan/finding/audit persistence.
 - Per-file observation history, explicit completed / completed-with-errors / failed scan states, and audit-linked manifest verification.
-- CLI commands for scan history and evidence verification, plus a read-only Streamlit investigation dashboard.
+- Investigation cases, append-only analyst notes, scan/finding associations, cross-scan comparisons and evidence timelines.
+- CLI workflows for case management, timeline reconstruction, verification and JSON / HTML / CSV evidence exports.
+- A Streamlit Investigations workspace with explicit case-management writes; other data-inspection views remain read-only.
 - Isolated synthetic attack and benign evaluations, with reproducible reports.
 
 **Evaluation on the 30-scenario synthetic corpus:** smart mode detected 20/20 simulated attack scenarios with alerts on 0/10 benign scenarios. Hash-only comparison detected 18/20 attack scenarios and alerted on 9/10 benign scenarios. These are controlled corpus results, not real-world detection rates.
 
-<sub>V2.0.0 published November 27, 2026. Validation: 225 automated tests passed in CI on Python 3.11 and 3.12. Python · Watchdog · PyYAML · SQLite · Streamlit · pandas · pytest. MIT License.</sub>
+<sub>V3.0.0 release preparation: implementation and documentation merged December 2, 2026. Latest main CI: 238 tests passed on Python 3.11 and 3.12. Python · Watchdog · PyYAML · SQLite · Streamlit · pandas · pytest. MIT License.</sub>
 
 > Scope: a local, single-user teaching and evaluation tool for a synthetic lab—not enterprise endpoint protection. File observations are point-in-time; the local audit chain is tamper-evident, not immutable against an attacker able to rewrite the database.
 
