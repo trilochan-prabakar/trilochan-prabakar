@@ -52,7 +52,7 @@ REMNANT investigates whether HTTP caching can violate authorization boundaries. 
 **Explainable file-integrity monitoring and evidence history for a controlled Linux-like lab**
 
 <a href="https://github.com/trilochan-prabakar/FORACE"><img src="https://img.shields.io/badge/VIEW_REPOSITORY-FORACE-0E7490?style=flat-square&logo=github&logoColor=white" alt="View FORACE repository" /></a>
-<a href="https://github.com/trilochan-prabakar/FORACE/tree/main/docs/v3-investigations.md"><img src="https://img.shields.io/badge/RELEASE-V2.0.0-164E63?style=flat-square&logo=github&logoColor=white" alt="FORACE V2.0.0 release" /></a>
+<a href="https://github.com/trilochan-prabakar/FORACE/blob/main/docs/v3-investigations.md"><img src="https://img.shields.io/badge/VERSION-V3.0.0-164E63?style=flat-square&logo=github&logoColor=white" alt="FORACE V3.0.0 implementation" /></a>
 <a href="https://github.com/trilochan-prabakar/FORACE/actions"><img src="https://img.shields.io/badge/CI-PASSING-0E7490?style=flat-square&logo=githubactions&logoColor=white" alt="FORACE GitHub Actions" /></a>
 
 FORACE monitors a synthetic Linux-like lab, explains supported security-relevant file and metadata changes through explicit R01–R12 rules, and records findings in a tamper-evident audit history. V3 adds an evidence-centric investigation layer over the V2 observation ledger: cases group scans, findings and analyst notes; cross-scan comparisons and timelines preserve observation gaps; and verified JSON, HTML and CSV exports include a manifest and detached SHA-256 digest.
@@ -72,9 +72,9 @@ FORACE monitors a synthetic Linux-like lab, explains supported security-relevant
 
 **Evaluation on the 30-scenario synthetic corpus:** smart mode detected 20/20 simulated attack scenarios with alerts on 0/10 benign scenarios. Hash-only comparison detected 18/20 attack scenarios and alerted on 9/10 benign scenarios. These are controlled corpus results, not real-world detection rates.
 
-<sub>V3.0.0 release preparation: implementation and documentation merged December 2, 2026. Latest main CI: 238 tests passed on Python 3.11 and 3.12. Python · Watchdog · PyYAML · SQLite · Streamlit · pandas · pytest. MIT License.</sub>
+<sub>V3 implementation and documentation merged December 2, 2026; formal GitHub release is pending account authentication. Latest main CI: 238 tests passed on Python 3.11 and 3.12. Python · Watchdog · PyYAML · SQLite · Streamlit · pandas · pytest. MIT License.</sub>
 
-> Scope: a local, single-user teaching and evaluation tool for a synthetic lab—not enterprise endpoint protection. File observations are point-in-time; the local audit chain is tamper-evident, not immutable against an attacker able to rewrite the database.
+> Scope: a local, single-user teaching and evaluation tool for a synthetic lab—not enterprise endpoint protection. File observations are point-in-time and cannot reconstruct transient changes between scans; the detached export digest is not a digital signature or external trust anchor; the local audit chain is tamper-evident, not immutable against an attacker able to rewrite the database.
 
 ---
 
