@@ -76,23 +76,28 @@ FORACE monitors a synthetic Linux-like lab, detects file and selected metadata c
 
 ---
 
-### VERITY
-**Forensic timestamp normalization and interval comparison**
+### VERITY — V3.0.0
+**Forensically conservative timestamp normalization and evidence-backed temporal consistency auditing**
 
 <a href="https://github.com/trilochan-prabakar/VERITY"><img src="https://img.shields.io/badge/VIEW_REPOSITORY-VERITY-0E7490?style=flat-square&logo=github&logoColor=white" alt="View VERITY repository" /></a>
-<a href="https://github.com/trilochan-prabakar/VERITY/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/RELEASE-V1.0.0-164E63?style=flat-square&logo=github&logoColor=white" alt="VERITY V1.0.0 release" /></a>
+<a href="https://github.com/trilochan-prabakar/VERITY/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/RELEASE-V3.0.0-164E63?style=flat-square&logo=github&logoColor=white" alt="VERITY V3.0.0 release" /></a>
+<a href="https://github.com/trilochan-prabakar/VERITY/actions"><img src="https://img.shields.io/badge/CI-PASSING-0E7490?style=flat-square&logo=githubactions&logoColor=white" alt="VERITY GitHub Actions" /></a>
 
-VERITY is a Python library and CLI that decodes selected forensic timestamps, normalizes them into closed UTC intervals, and compares event intervals using weak precedence. It preserves source inputs and requires explicit metadata rather than guessing timezones.
+VERITY is a Python library and CLI for conservative forensic timestamp normalization. It decodes explicitly declared timestamp formats, maps source timestamps to closed intervals on a signed 64-bit POSIX UTC nanosecond timeline, and compares intervals without forcing uncertain events into a total order. V3 adds a separate audit workflow for checking evidence-referenced and source-sequence-derived ordering constraints against those timestamp intervals.
 
 **What I built**
-- Timestamp decoding for APFS, NTFS FILETIME, exFAT and Discord Snowflake values.
-- Closed-interval normalization using integer nanoseconds.
-- Pairwise event comparison with explicit handling of overlapping or undetermined intervals.
-- CSV-based input, normalized output and comparison reports.
-- Validation and explanations for unresolved or invalid timestamp records.
+- Timestamp decoders for APFS, NTFS FILETIME, exFAT, Discord Snowflake, explicitly unit-labelled Unix epochs, and offset-aware RFC 3339 / ISO 8601 timestamps.
+- Closed-interval normalization with explicit resolution handling, target-domain validation, and no endpoint clamping.
+- CSV, JSON and JSONL batch processing, source-column mapping, comparison filters, independently selected output formats, and staged output writes.
+- A V3 JSON case-audit workflow that preserves original event records and raw timestamp values.
+- Ordering constraints supplied by an analyst with evidence references, plus adjacent constraints derived only from explicitly declared, unique per-source sequence values.
+- Five conservative timestamp assessments: supported, contradicted, overlapping, unresolved, and unaligned clock domains.
+- Directed constraint-graph cycle detection, a cycle witness, and deterministic topological layers when the graph is acyclic.
+- A CLI audit command and machine-readable JSON reports with explanations and summary counts.
 
-<sub>Validation: 55 tests passed locally with 88% coverage; GitHub Actions CI passed on Python 3.10, 3.11, 3.12 and 3.13, with per-version coverage artifacts. Python · dfDateTime · pytest. Based on the timestamp model by Hornung et al., TIME 2026.</sub>
+<sub>V3.0.0 published December 1, 2026. GitHub Actions passed on Python 3.10–3.13, including tests with coverage, wheel and source-distribution builds, and CLI audit smoke tests. Python · dfDateTime · pytest. MIT License.</sub>
 
+> Scope: VERITY audits structured event records and supplied ordering constraints; it does not acquire or parse disk images, raw event logs, or application databases. A timestamp contradiction or graph cycle is an inconsistency indicator—not proof of tampering. VERITY does not prove evidence authenticity, completeness, or admissibility, and makes no academic novelty claim for partial-order timelines or temporal consistency analysis.
 ---
 
 ### Dynamic QoS-Aware SDN
