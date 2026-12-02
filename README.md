@@ -72,7 +72,7 @@ FORACE monitors a synthetic Linux-like lab, explains supported security-relevant
 
 **Evaluation on the 30-scenario synthetic corpus:** smart mode detected 20/20 simulated attack scenarios with alerts on 0/10 benign scenarios. Hash-only comparison detected 18/20 attack scenarios and alerted on 9/10 benign scenarios. These are controlled corpus results, not real-world detection rates.
 
-<sub>FORACE V3.0.0 published December 2, 2026. The tagged release includes the V3 investigation workflow, dashboard corrections, documentation clarifications and final README corrections. Latest main CI: 238 tests passed on Python 3.11 and 3.12. Python · Watchdog · PyYAML · SQLite · Streamlit · pandas · pytest. MIT License.</sub>
+<sub>FORACE V3.0.0 published December 2, 2026. The tagged release includes the V3 investigation workflow, dashboard corrections, documentation clarifications and final README corrections. Latest main CI: [workflow run #108](https://github.com/trilochan-prabakar/FORACE/actions/runs/46908539434) passed all four Ubuntu 22.04/24.04 × Python 3.11/3.12 jobs, including dependency checks, compilation, the full pytest suite, and the localhost dashboard health smoke test. Python · Watchdog · PyYAML · SQLite · Streamlit · pandas · pytest. MIT License.</sub>
 
 > Scope: a local, single-user teaching and evaluation tool for a synthetic lab—not enterprise endpoint protection. File observations are point-in-time and cannot reconstruct transient changes between scans; the detached export digest is not a digital signature or external trust anchor; the local audit chain is tamper-evident, not immutable against an attacker able to rewrite the database.
 
