@@ -24,27 +24,31 @@ I learn by building, testing and documenting practical tools. I care about the e
 
 ## Featured projects
 
-### REMNANT — V3.0.0
-**HTTP Cache Authorization & Identity-Isolation Security Testing Framework**
+### REMNANT — V4.0.0
+**PRISM-Cache: Automated Phase-Aware Testing of Principal Isolation in HTTP Request Coalescing**
 
 <a href="https://github.com/trilochan-prabakar/REMNANT"><img src="https://img.shields.io/badge/VIEW_REPOSITORY-REMNANT-0E7490?style=flat-square&logo=github&logoColor=white" alt="View REMNANT repository" /></a>
-<a href="https://github.com/trilochan-prabakar/REMNANT/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/RELEASE-V3.0.0-164E63?style=flat-square&logo=github&logoColor=white" alt="REMNANT V3.0.0 release" /></a>
-<a href="https://github.com/trilochan-prabakar/REMNANT/actions"><img src="https://img.shields.io/badge/CI-PASSING-0E7490?style=flat-square&logo=githubactions&logoColor=white" alt="REMNANT GitHub Actions" /></a>
+<a href="https://github.com/trilochan-prabakar/REMNANT/releases/tag/v4.0.0"><img src="https://img.shields.io/badge/RELEASE-V4.0.0-15803D?style=flat-square&logo=github&logoColor=white" alt="REMNANT V4.0.0 release" /></a>
+<a href="https://github.com/trilochan-prabakar/REMNANT/actions/runs/47879720728"><img src="https://img.shields.io/badge/V4_CI-9%2F9_PASSING-0E7490?style=flat-square&logo=githubactions&logoColor=white" alt="REMNANT V4 CI" /></a>
 
-REMNANT investigates whether HTTP caching can violate authorization boundaries. It began with a controlled grant → cache → revoke → replay experiment and now includes a separate V3 HTTP scenario runner for cache behavior and cross-identity isolation testing.
+REMNANT is a research and testing framework for evaluating authorization boundaries in HTTP caching and request coalescing. **V4 introduces PRISM-Cache**, a black-box methodology for testing principal isolation across asynchronous request-coalescing and shared-cache reuse paths.
+
+**Small, defensible contribution:** integrating automated discovery of response-affecting identity dimensions with controlled coalescing-phase execution, authentication-state modelling and per-recipient principal-isolation verification. The claim is limited to this integrated methodology and its implementation—not novelty of each individual technique, universal vulnerability discovery, or universal proxy safety.
 
 **What I built**
-- V1/V2 authorization replay experiment with Redis-backed response caching and a strict three-condition finding oracle.
-- FastAPI protected-origin adapters, explicit cache observations and versioned metadata.
-- Differential response diagnostics, tenant-aware policy testing, SQLite evidence, and JSON / standalone HTML reports.
-- V3 YAML-driven HTTP scenarios with separate origin and proxy clients.
-- HTTP cache diagnostics covering cacheability, freshness, Cache-Control, Expires, Vary, Set-Cookie and observed cache states.
-- Cross-identity isolation detection using strict authorization, proxy response, cache-hit and foreign-canary conditions.
-- Body-free V3 SQLite evidence, run comparison, bounded concurrency for read-only scenarios, and a Varnish 7.6 integration fixture.
+- Automated response-identity discovery and differential pairwise isolation probes.
+- Deterministic phase-aware leader/follower cohort scheduling.
+- Controlled authentication-state modelling and per-recipient outcome evaluation.
+- Explicit `SAFE`, `UNSAFE` and `INCONCLUSIVE` classifications, preserving uncertainty when evidence is insufficient.
+- Body-free transactional SQLite evidence with separate tamper-evident event and decision hash chains.
+- Proxy adapters and evaluation workflows for Squid 7.8, Skipper 0.28.36/0.28.37 and Trickster 2.2.0.
+- V4 CLI, synthetic evaluation, public demonstration, research manuscript, documentation and clean-checkout reproduction.
 
-<sub>V3.0.0 published November 26, 2026. Post-merge full-suite and V3/Varnish GitHub Actions workflows passed. Python 3.12 · FastAPI · HTTPX · Redis 7 · SQLite · pytest · Varnish 7.6. MIT License.</sub>
+**Validation:** final V4 CI passed all 9 jobs; Nginx and Varnish workflows passed. The cumulative synthetic A–E evaluation validated 150/150 records. The real-proxy matrix recorded five trials per target: Squid 7.8 (5/5 SAFE), Skipper 0.28.36 (5/5 INCONCLUSIVE), Skipper 0.28.37 (5/5 SAFE), and Trickster 2.2.0 (5/5 SAFE). Diagnostic and loopback results, including inconclusive outcomes, are documented in the repository.
 
-> Scope: a controlled research and testing harness—not a general-purpose vulnerability scanner or production authorization system. A negative result does not prove a target is free of cache-related authorization flaws.
+<sub>V4.0.0 published December 7, 2026. Python · HTTPX · SQLite · pytest · proxy-specific adapters. MIT License.</sub>
+
+> Scope: the real-proxy evaluation is exploratory, not exhaustive. Independent second-operator reproduction and external security/scholarly reviews remain future work. Results do not establish universal proxy safety or vulnerability. See the [V4 release](https://github.com/trilochan-prabakar/REMNANT/releases/tag/v4.0.0), [research manuscript](https://github.com/trilochan-prabakar/REMNANT/blob/main/docs/v4-research-paper.md), and [final closeout decision](https://github.com/trilochan-prabakar/REMNANT/blob/main/docs/v4-final-closeout-decision.md).
 
 ---
 
