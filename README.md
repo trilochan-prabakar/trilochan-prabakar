@@ -115,6 +115,27 @@ A Computer Networks group assignment that I helped refine through controller har
 
 <sub>Validation: 31 automated tests passed; congestion rerouting, link failover/recovery and end-to-end connectivity were exercised in the documented virtual lab. Configured delay/loss/jitter profiles are not live measurements.</sub>
 
+### EWB Cybersecurity Mini Project — Security Assessment
+**Controlled security assessment of Metasploitable 2 in an isolated VirtualBox lab**
+
+<a href="https://github.com/trilochan-prabakar/EWB-Cybersecurity-Mini-Project"><img src="https://img.shields.io/badge/VIEW_REPOSITORY-EWB_Cybersecurity_Assessment-0E7490?style=flat-square&logo=github&logoColor=white" alt="View EWB Cybersecurity Mini Project repository" /></a>
+
+A hands-on security assessment of my own deliberately vulnerable Metasploitable 2 virtual machine, conducted from Kali Linux inside an isolated host-only network. The project covers reconnaissance, host and port discovery, service enumeration, selected vulnerability checks, web assessment, risk evaluation and remediation recommendations.
+
+**What I did**
+- Performed host discovery, TCP port scanning and service/version identification with Nmap.
+- Assessed exposed FTP, SMB, Telnet and legacy web services.
+- Verified the reported vsftpd 2.3.4 backdoor condition (CVE-2011-2523) in the controlled lab.
+- Used web assessment tools including WhatWeb and Nikto.
+- Documented findings with severity, supporting evidence, limitations and remediation guidance.
+- Packaged the final report, S1–S6 evidence screenshots and 22 text-based scan outputs into a reproducible submission archive.
+
+**Key observations:** the assessment documented the vsftpd backdoor condition, anonymous FTP access, SMB guest access with message signing disabled, plaintext Telnet exposure and legacy web-server concerns. Unverified observations are explicitly treated as provisional rather than confirmed vulnerabilities.
+
+<sub>Kali Linux · Metasploitable 2 · VirtualBox · Nmap · Nikto · WhatWeb. All active testing was confined to my own VM in an isolated host-only lab.</sub>
+
+---
+
 ## Technical toolkit
 
 <div align="center"><img src="https://skillicons.dev/icons?i=python,c,bash,linux,windows,git,github,vscode&theme=dark" alt="Python, C, Bash, Linux, Windows, Git, GitHub and VS Code" /></div>
